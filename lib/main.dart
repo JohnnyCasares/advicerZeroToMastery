@@ -1,0 +1,37 @@
+import 'package:advicer/application/core/services/theme_service.dart';
+import 'package:advicer/application/pages/advice/advice.dart';
+import 'package:advicer/theme.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => ThemeService(),
+      child: const MyApp(),
+    ),
+  );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<ThemeService>(
+      builder: (context, themeService, _) {
+        AppTheme theme = AppTheme(context);
+        return MaterialApp(
+          themeMode: themeService.isDarkModeOn
+              ? ThemeMode.dark
+              : ThemeMode.light,
+          theme: theme.light(),
+          darkTheme: theme.dark(),
+          home: AdvicerPageWrapped(),
+          // routes: {'/root': (context) => RootBottomNavigation()},
+        );
+      },
+    );
+  }
+}
