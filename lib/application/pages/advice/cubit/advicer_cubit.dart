@@ -1,30 +1,25 @@
-import 'package:bloc/bloc.dart';
+import 'package:advicer/domain/usescases/advice_usescases.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 
 part 'advicer_state.dart';
 
 class AdvicerCubit extends Cubit<AdvicerState> {
   AdvicerCubit() : super(AdvicerInitial());
 
+  final AdviceUseCases adviceUseCases = AdviceUseCases();
+
   void adviceRequested() async {
-    late String? adviceResponse;
     emit(AdvicerStateLoading());
-    //execute business logic
-    // get an advice
-    debugPrint('Fake advice triggered');
-    await Future.delayed(Duration(seconds: 3), () {
-      adviceResponse = 'Fake advice: borra la cuenta xd';
-      // adviceResponse = null;
+
+    adviceUseCases.getAdvice().then((response) {
+      if (response == null) {
+        emit(
+          AdvicerStateError(message: 'There was an error getting your advice'),
+        );
+      } else {
+        emit(AdvicerStateLoaded(advice: response.advice));
+      }
     });
-    debugPrint('Fake advice loaded');
-    if (adviceResponse == null) {
-      emit(
-        AdvicerStateError(message: 'There was an error getting your advice'),
-      );
-    } else {
-      emit(AdvicerStateLoaded(advice: adviceResponse!));
-      debugPrint(adviceResponse);
-    }
   }
 }

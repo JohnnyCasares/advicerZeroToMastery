@@ -56,7 +56,7 @@ class Advice extends StatelessWidget {
                     } else if (state is AdvicerStateLoaded) {
                       return AdviceField(advice: state.advice);
                     } else if (state is AdvicerStateError) {
-                      return ErrorMessage(message: 'BLoC error');
+                      return ErrorMessage(message: state.message);
                     }
                     return ErrorMessage(message: 'Something went wrong');
                   },
