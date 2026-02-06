@@ -1,8 +1,15 @@
+import 'package:advicer/domain/failures/failures.dart';
 import 'package:advicer/domain/usescases/advice_usescases.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 
 part 'advicer_state.dart';
+
+const generalFailureMessage = 'Something went wrong, please try again';
+const serverFailureMessage =
+    'An error calling the API ocurred. Please try again';
+const cacheFailureMessage =
+    'Error retrieving data from Cache. Please try again';
 
 class AdvicerCubit extends Cubit<AdvicerState> {
   AdvicerCubit() : super(AdvicerInitial());
@@ -11,15 +18,23 @@ class AdvicerCubit extends Cubit<AdvicerState> {
 
   void adviceRequested() async {
     emit(AdvicerStateLoading());
-
     adviceUseCases.getAdvice().then((response) {
-      if (response == null) {
-        emit(
-          AdvicerStateError(message: 'There was an error getting your advice'),
-        );
-      } else {
-        emit(AdvicerStateLoaded(advice: response.advice));
-      }
+      response.fold(
+        (failure) =>
+            emit(AdvicerStateError(message: _mapFailureToMessage(failure))),
+        (advice) => emit(AdvicerStateLoaded(advice: advice.advice)),
+      );
     });
+  }
+
+  String _mapFailureToMessage(Failure failure) {
+    switch (failure) {
+      case ServerFailure():
+        return serverFailureMessage;
+      case CacheFailure():
+        return cacheFailureMessage;
+      default:
+        return generalFailureMessage;
+    }
   }
 }

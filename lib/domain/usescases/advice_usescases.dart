@@ -1,19 +1,20 @@
-import 'dart:math';
-
 import 'package:advicer/domain/entities/advice_entity.dart';
+import 'package:advicer/domain/failures/failures.dart';
+import 'package:dartz/dartz.dart';
 
 class AdviceUseCases {
-  Future<AdviceEntity?> getAdvice() async {
+  Future<Either<Failure, AdviceEntity>> getAdvice() async {
     //Call a repository (API, cache) tog et data (or failure)
     //Proceed with business logic (manipulate data)
-    String? response;
-    await Future.delayed(Duration(seconds: 3), () {
-      List<String?> options = [
-        'Positivity is a treasure that enriches your life.',
-        null,
-      ];
-      response = options[Random().nextInt(2)];
-    });
-    return response != null ? AdviceEntity(advice: response!, id: 1) : null;
+
+    await Future.delayed(Duration(seconds: 3), () {});
+    return right(
+      AdviceEntity(
+        advice: 'Positivity is a treasure that enriches your life.',
+        id: 1,
+      ),
+    );
+    //call to repo went wrong or logic had an error -> return error
+    // return left(ServerFailure());
   }
 }
