@@ -1,5 +1,5 @@
-import 'package:advicer/domain/failures/failures.dart';
-import 'package:advicer/domain/usescases/advice_usescases.dart';
+import 'package:advicer/1_domain/failures/failures.dart';
+import 'package:advicer/1_domain/usescases/advice_usescases.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 

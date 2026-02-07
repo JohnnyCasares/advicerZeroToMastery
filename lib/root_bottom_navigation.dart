@@ -1,4 +1,4 @@
-import 'package:advicer/application/pages/advice/advice.dart';
+import 'package:advicer/2_application/pages/advice/advice.dart';
 import 'package:flutter/material.dart';
 
 class RootBottomNavigation extends StatefulWidget {

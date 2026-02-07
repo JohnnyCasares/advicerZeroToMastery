@@ -1,5 +1,5 @@
 // import 'package:advicer/application/pages/advice/bloc/advicer_bloc.dart';
-import 'package:advicer/application/pages/advice/cubit/advicer_cubit.dart';
+import 'package:advicer/2_application/pages/advice/cubit/advicer_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
