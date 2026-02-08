@@ -11,14 +11,5 @@ class AdviceUseCases {
     //Proceed with business logic (manipulate data)
     return adviceRepo.getAdviceFromDataSource();
     //business logic
-
-    // return right(
-    //   AdviceEntity(
-    //     advice: 'Positivity is a treasure that enriches your life.',
-    //     id: 1,
-    //   ),
-    // );
-    // //call to repo went wrong or logic had an error -> return error
-    // // return left(ServerFailure());
   }
 }

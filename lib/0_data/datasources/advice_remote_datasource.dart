@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:advicer/0_data/exceptions/exceptions.dart';
 import 'package:advicer/0_data/models/advice_model.dart';
-import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 abstract class AdviceRemoteDatasource {
   /// request a random advice from API
@@ -12,24 +14,27 @@ abstract class AdviceRemoteDatasource {
 }
 
 class AdviceRemoteDatasourceImpl implements AdviceRemoteDatasource {
-  final client = http.Client();
-
+  late final client = getInsecureClient();
   @override
   Future<AdviceModel> getRandomAdviceFromApi() async {
-    final uri = Uri.parse(
-      'https://cors-anywhere.herokuapp.com/https://api.flutter-community.de/api/v1/advice',
-    );
+    final apiUrl = "https://api.flutter-community.de/api/v1/advice";
+
     final response = await client.get(
-      uri,
+      Uri.parse(apiUrl),
       headers: {'content-type': 'application/json'},
     );
-    debugPrint(response.toString());
-    // final responseBody = json.decode(response.body);
+    if (response.statusCode != 200) {
+      throw ServerException();
+    } else {
+      final responseBody = json.decode(response.body);
+      return AdviceModel.fromJson(responseBody);
+    }
+  }
 
-    return AdviceModel.fromJson({
-      'advice_id': 93,
-      'advice':
-          "Intelligent arbeiten - Wenn Sie nicht hart arbeiten wollen, arbeiten Sie intelligent. So schaffen Sie es, die Dinge mit moeglichst wenig Energieaufwand zu erledigen.",
-    });
+  http.Client getInsecureClient() {
+    final ioClient = HttpClient()
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
+    return IOClient(ioClient);
   }
 }
