@@ -6,14 +6,14 @@ import 'package:advicer/1_domain/repositories/advice_repo.dart';
 import 'package:dartz/dartz.dart';
 
 class AdviceRepoImpl implements AdviceRepo {
-  final AdviceRemoteDatasource adviceRemoteDatasource =
-      AdviceRemoteDatasourceImpl();
+  final AdviceRemoteDatasource adviceRemoteDatasource;
+  AdviceRepoImpl({required this.adviceRemoteDatasource});
   @override
   Future<Either<Failure, AdviceEntity>> getAdviceFromDataSource() async {
     try {
       final result = await adviceRemoteDatasource.getRandomAdviceFromApi();
       return right(result);
-    } on ServerException catch (e) {
+    } on ServerException {
       return left(ServerFailure());
     } catch (e) {
       return left(GeneralFailure());

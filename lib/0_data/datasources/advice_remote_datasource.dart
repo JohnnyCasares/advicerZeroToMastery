@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:advicer/0_data/exceptions/exceptions.dart';
 import 'package:advicer/0_data/models/advice_model.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 
@@ -14,7 +15,9 @@ abstract class AdviceRemoteDatasource {
 }
 
 class AdviceRemoteDatasourceImpl implements AdviceRemoteDatasource {
-  late final client = getInsecureClient();
+  final http.Client client;
+  AdviceRemoteDatasourceImpl({required this.client});
+
   @override
   Future<AdviceModel> getRandomAdviceFromApi() async {
     final apiUrl = "https://api.flutter-community.de/api/v1/advice";
@@ -29,12 +32,5 @@ class AdviceRemoteDatasourceImpl implements AdviceRemoteDatasource {
       final responseBody = json.decode(response.body);
       return AdviceModel.fromJson(responseBody);
     }
-  }
-
-  http.Client getInsecureClient() {
-    final ioClient = HttpClient()
-      ..badCertificateCallback =
-          (X509Certificate cert, String host, int port) => true;
-    return IOClient(ioClient);
   }
 }

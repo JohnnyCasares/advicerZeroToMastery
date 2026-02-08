@@ -12,9 +12,8 @@ const cacheFailureMessage =
     'Error retrieving data from Cache. Please try again';
 
 class AdvicerCubit extends Cubit<AdvicerState> {
-  AdvicerCubit() : super(AdvicerInitial());
-
-  final AdviceUseCases adviceUseCases = AdviceUseCases();
+  final AdviceUseCases adviceUseCases;
+  AdvicerCubit({required this.adviceUseCases}) : super(AdvicerInitial());
 
   void adviceRequested() async {
     emit(AdvicerStateLoading());

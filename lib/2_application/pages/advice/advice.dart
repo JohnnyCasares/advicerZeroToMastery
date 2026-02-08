@@ -4,6 +4,7 @@ import 'package:advicer/2_application/pages/advice/cubit/advicer_cubit.dart';
 import 'package:advicer/2_application/pages/advice/widgets/advice_field.dart';
 import 'package:advicer/2_application/pages/advice/widgets/custom_button.dart';
 import 'package:advicer/2_application/pages/advice/widgets/error_message.dart';
+import 'package:advicer/injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +14,10 @@ class AdvicerPageWrapped extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => AdvicerCubit(), child: Advice());
+    return BlocProvider(
+      create: (context) => sl<AdvicerCubit>(),
+      child: Advice(),
+    );
   }
 }
 
