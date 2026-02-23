@@ -23,8 +23,8 @@ class AdvicerBloc extends Bloc<AdvicerEvent, AdvicerState> {
       // get an advice
       debugPrint('Fake advice triggered');
       await Future.delayed(Duration(seconds: 3), () {
-        adviceResponse = 'Fake advice: borra la cuenta xd';
-        // adviceResponse = null;
+        // adviceResponse = 'Fake advice: borra la cuenta xd';
+        adviceResponse = null;
       });
       debugPrint('Fake advice loaded');
       if (adviceResponse == null) {

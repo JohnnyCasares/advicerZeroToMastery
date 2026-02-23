@@ -2,7 +2,7 @@ part of 'advicer_bloc.dart';
 
 sealed class AdvicerState extends Equatable {
   @override
-  List<Object?> get props => throw UnimplementedError();
+  List<Object?> get props => [];
 }
 
 final class AdvicerInitial extends AdvicerState {}
