@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class AdviceField extends StatelessWidget {
+  static String emptyAdvice =
+      'No advice can be displayed. I got nothing to say';
   final String advice;
   const AdviceField({super.key, required this.advice});
 
@@ -18,7 +20,7 @@ class AdviceField extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
           child: Text(
-            '''"$advice"''',
+            '''"${advice.isNotEmpty ? advice : emptyAdvice}}"''',
             style: themeData.textTheme.bodySmall,
             textAlign: TextAlign.center,
           ),

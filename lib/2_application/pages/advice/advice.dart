@@ -67,7 +67,15 @@ class Advice extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 200, child: Center(child: CustomButton())),
+            SizedBox(
+              height: 200,
+              child: Center(
+                child: CustomButton(
+                  onTap: () =>
+                      BlocProvider.of<AdvicerCubit>(context).adviceRequested(),
+                ),
+              ),
+            ),
           ],
         ),
       ),
