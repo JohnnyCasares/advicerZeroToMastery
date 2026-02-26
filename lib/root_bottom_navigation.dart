@@ -1,4 +1,4 @@
-import 'package:advicer/2_application/pages/advice/advice.dart';
+import 'package:advicer/2_application/pages/advice/advicer_page.dart';
 import 'package:flutter/material.dart';
 
 class RootBottomNavigation extends StatefulWidget {
@@ -10,7 +10,7 @@ class RootBottomNavigation extends StatefulWidget {
 
 class _RootBottomNavigationState extends State<RootBottomNavigation> {
   int _currentIndex = 0;
-  final _appScreens = [Advice(), Placeholder()];
+  final _appScreens = [AdvicerPage(), Placeholder()];
 
   final _bottomNavBarItems = [
     BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),

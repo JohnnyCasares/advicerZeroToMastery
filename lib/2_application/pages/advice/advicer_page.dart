@@ -16,13 +16,13 @@ class AdvicerPageWrapped extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<AdvicerCubit>(),
-      child: Advice(),
+      child: AdvicerPage(),
     );
   }
 }
 
-class Advice extends StatelessWidget {
-  const Advice({super.key});
+class AdvicerPage extends StatelessWidget {
+  const AdvicerPage({super.key});
 
   @override
   Widget build(BuildContext context) {

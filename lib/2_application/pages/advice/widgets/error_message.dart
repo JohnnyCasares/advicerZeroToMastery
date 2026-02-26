@@ -16,6 +16,7 @@ class ErrorMessage extends StatelessWidget {
           message,
           style: themeData.textTheme.headlineLarge,
           textAlign: TextAlign.center,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
     );
