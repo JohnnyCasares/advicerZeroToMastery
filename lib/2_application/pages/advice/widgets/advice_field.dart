@@ -20,7 +20,7 @@ class AdviceField extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
           child: Text(
-            '''"${advice.isNotEmpty ? advice : emptyAdvice}}"''',
+            '''" ${advice.isNotEmpty ? advice : emptyAdvice} "''',
             style: themeData.textTheme.bodySmall,
             textAlign: TextAlign.center,
           ),

@@ -1,8 +1,6 @@
-import 'package:advicer/0_data/exceptions/exceptions.dart';
 import 'package:advicer/0_data/repositories/advice_repo_impl.dart';
 import 'package:advicer/1_domain/entities/advice_entity.dart';
 import 'package:advicer/1_domain/failures/failures.dart';
-import 'package:advicer/1_domain/repositories/advice_repo.dart';
 import 'package:advicer/1_domain/usescases/advice_usescases.dart';
 import 'package:dartz/dartz.dart';
 import 'package:test/test.dart';
@@ -36,7 +34,6 @@ void main() {
           Right<Failure, AdviceEntity>(AdviceEntity(advice: 'Test', id: 1)),
         );
         verify(mockAdviceRepoImpl.getAdviceFromDataSource()).called(1);
-        verify(mockAdviceRepoImpl.getAdviceFromDataSource());
         verifyNoMoreInteractions(mockAdviceRepoImpl);
       });
     });

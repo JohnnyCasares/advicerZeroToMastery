@@ -10,13 +10,15 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
     return InkResponse(
-      onTap: () => onTap?.call(),
+      onTap: onTap,
       child: Material(
         elevation: 20,
         borderRadius: BorderRadius.circular(15),
         child: Container(
           decoration: BoxDecoration(
-            color: themeData.colorScheme.secondary,
+            color: onTap != null
+                ? themeData.colorScheme.secondary
+                : themeData.colorScheme.errorContainer,
             borderRadius: BorderRadius.circular(15),
           ),
           child: Padding(
